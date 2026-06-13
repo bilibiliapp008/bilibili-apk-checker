@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilibili APK Compatibility Checker</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f5f5f5;padding:20px}
+.wrap{max-width:600px;margin:0 auto;background:#fff;border-radius:12px;padding:24px;border:1px solid #e0e0e0}
+h1{text-align:center;font-size:22px;margin-bottom:8px;color:#1a1a1a}
+.sub{text-align:center;color:#666;font-size:14px;margin-bottom:20px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:20px}
+.info-card{background:#f8f8f8;border-radius:8px;padding:10px;text-align:center}
+.info-val{font-size:18px;font-weight:600;color:#1a1a1a}
+.info-lbl{font-size:11px;color:#888;margin-top:2px}
+.select-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+label{font-size:13px;color:#666;display:block;margin-bottom:6px}
+select{width:100%;padding:8px 12px;font-size:14px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#1a1a1a;cursor:pointer}
+.check-btn{width:100%;padding:10px;font-size:14px;font-weight:600;background:#1a1a1a;color:#fff;border:none;border-radius:8px;cursor:pointer;margin-top:4px}
+.check-btn:hover{background:#333}
+.result{display:none;margin-top:16px;border-radius:10px;padding:16px;border:1px solid #ddd}
+.result-title{font-size:15px;font-weight:600;margin-bottom:6px}
+.result p{font-size:13px;color:#555;margin-bottom:12px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.feat{display:flex;align-items:center;gap:6px;font-size:12px;color:#555}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dl-btn{display:inline-block;margin-top:14px;padding:9px 22px;font-size:13px;font-weight:600;border-radius:8px;text-decoration:none;background:#1a1a1a;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Bilibili APK Compatibility Checker</h1>
+<p class="sub">Check if your Android device supports Bilibili APK v3.81.1</p>
+
+<div class="info-grid">
+<div class="info-card"><div class="info-val">v3.81.1</div><div class="info-lbl">Latest version</div></div>
+<div class="info-card"><div class="info-val">88 MB</div><div class="info-lbl">File size</div></div>
+<div class="info-card"><div class="info-val">Free</div><div class="info-lbl">No subscription</div></div>
+</div>
+
+<div class="select-row">
+<div>
+<label>Android version</label>
+<select id="android">
+<option value="">Select version</option>
+<option value="15">Android 15</option>
+<option value="14">Android 14</option>
+<option value="13">Android 13</option>
+<option value="12">Android 12</option>
+<option value="11">Android 11</option>
+<option value="10">Android 10</option>
+<option value="9">Android 9 Pie</option>
+<option value="8">Android 8 Oreo</option>
+<option value="7">Android 7 Nougat</option>
+<option value="6">Android 6 Marshmallow</option>
+<option value="5">Android 5 Lollipop</option>
+<option value="4">Android 4 or below</option>
+</select>
+</div>
+<div>
+<label>Available storage</label>
+<select id="storage">
+<option value="">Select storage</option>
+<option value="high">500 MB or more</option>
+<option value="mid">200-500 MB</option>
+<option value="low">100-200 MB</option>
+<option value="none">Less than 100 MB</option>
+</select>
+</div>
+</div>
+
+<div style="margin-bottom:12px">
+<label>Device type</label>
+<select id="device">
+<option value="">Select device</option>
+<option value="phone">Android phone</option>
+<option value="tablet">Android tablet</option>
+<option value="tv">Android TV</option>
+<option value="emulator">PC emulator</option>
+</select>
+</div>
+
+<button class="check-btn" onclick="check()">Check Compatibility</button>
+
+<div class="result" id="result">
+<div class="result-title" id="rtitle"></div>
+<p id="rdesc"></p>
+<div class="features" id="rfeatures"></div>
+<a href="https://blibliapps.com" class="dl-btn" id="rdl" target="_blank">Download from blibliapps.com</a>
+</div>
+</div>
+
+<script>
+function check(){
+var av=parseInt(document.getElementById('android').value);
+var st=document.getElementById('storage').value;
+var dv=document.getElementById('device').value;
+var res=document.getElementById('result');
+var rt=document.getElementById('rtitle');
+var rd=document.getElementById('rdesc');
+var rf=document.getElementById('rfeatures');
+var rdl=document.getElementById('rdl');
+if(!av||!st||!dv){alert('Please select all options first');return;}
+res.style.display='block';rf.innerHTML='';
+if(av>=5&&st!=='none'&&dv!=='tv'){
+res.style.background='#f0faf5';res.style.borderColor='#1D9E75';
+rt.style.color='#0F6E56';rt.textContent='Your device is fully compatible';
+rd.textContent='Bilibili APK v3.81.1 will run perfectly on your device. All premium features are available.';
+var feats=[['Premium content unlocked',true],['Ad-free streaming',true],['Offline downloads',true],['HD and 4K quality',av>=8],['Bullet comments',true],['Live streams',true]];
+feats.forEach(function(f){rf.innerHTML+='<div class="feat"><div class="dot" style="background:'+(f[1]?'#1D9E75':'#E24B4A')+'"></div>'+f[0]+'</div>';});
+rdl.style.display='inline-block';
+}else if(dv==='tv'){
+res.style.background='#fffbf0';res.style.borderColor='#EF9F27';
+rt.style.color='#BA7517';rt.textContent='Partial compatibility — Android TV';
+rd.textContent='Use an Android phone or tablet for the best experience.';
+rdl.style.display='inline-block';
+}else if(st==='none'){
+res.style.background='#fffbf0';res.style.borderColor='#EF9F27';
+rt.style.color='#BA7517';rt.textContent='Not enough storage';
+rd.textContent='Please free up at least 100 MB before downloading.';
+rdl.style.display='none';
+}else{
+res.style.background='#fff5f5';res.style.borderColor='#E24B4A';
+rt.style.color='#A32D2D';rt.textContent='Device not compatible';
+rd.textContent='Android '+av+' is below minimum requirement. Android 5.0 and above required.';
+rdl.style.display='none';
+}}
+</script>
+</body>
+</html>
